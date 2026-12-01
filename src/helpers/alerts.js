@@ -9,12 +9,13 @@ export const successAlert = async (title = 'Success!', message = 'La operación 
   })
 }
 
-export const errorAlert = async (title = 'Error!', message = 'Un error ha ocurrido') => {
+export const errorAlert = async (title = 'Error!', message = 'Un error ha ocurrido', { target } = {}) => {
   await Swal.fire({
     title: title,
     text: message,
     icon: 'error',
-    confirmButtonText: 'Ok'
+    confirmButtonText: 'Ok',
+    ...(target && { target, keydownListenerCapture: true, heightAuto: false })
   })
 }
 
@@ -27,14 +28,15 @@ export const warningAlert = async (title = 'Warning!', message = 'Advertencia') 
     })
     }
 
-export const timerAlert = async (title = 'Success!', message = 'La operación se ha realizado con éxito', timer = 2000) => {
+export const timerAlert = async (title = 'Success!', message = 'La operación se ha realizado con éxito', timer = 2000, { target } = {}) => {
   await Swal.fire({
     title: title,
     text: message,
     icon: 'success',
     timer: timer,
     timerProgressBar: true,
-    showConfirmButton: false
+    showConfirmButton: false,
+    ...(target && { target, keydownListenerCapture: true, heightAuto: false })
   })
 }
 
